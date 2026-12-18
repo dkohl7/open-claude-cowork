@@ -1,0 +1,10 @@
+{
+  "name": "interval-timer",
+  "private": true,
+  "type": "module",
+  "description": "Interval timer web app (work / rest / rounds). Plain ES modules, no build step.",
+  "scripts": {
+    "test": "node --test",
+    "serve": "python3 -m http.server 8080"
+  }
+}

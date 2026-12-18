@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Interval Timer</title>
+<meta name="claude:search" content="A dark, mobile-first interval timer. Set active time, rest time and number of rounds, tap Start for a 3 second countdown, then follow giant digits with pause, skip and back. Works in portrait or landscape. Looks like a gym or hockey training app. Also called a HIIT timer, Tabata timer or work and rest timer.">
+<meta name="theme-color" content="#101113">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="app">
+  <header class="top">
+    <div class="brand">Interval <em>Timer</em></div>
+    <button class="iconbtn" id="soundBtn" aria-pressed="true" aria-label="Sound on">
+      <svg class="on-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+      <svg class="off-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+    </button>
+  </header>
+
+  <main class="setup" id="setup">
+    <section class="hero" aria-label="Total time">
+      <canvas id="mist" aria-hidden="true"></canvas>
+      <div class="h-in">
+        <div class="h-lbl">Total time</div>
+        <div class="h-num" id="totalNum">0:00</div>
+        <div class="h-sub" id="totalSub"></div>
+      </div>
+    </section>
+
+    <section class="presets">
+      <h2 class="sec">Presets</h2>
+      <div class="chips" id="presetRow"></div>
+    </section>
+
+    <section class="cards">
+      <h2 class="sec">Intervals</h2>
+
+      <div class="card" data-field="work">
+        <div class="card-h">
+          <span class="lbl">Active</span>
+          <div class="seg unit" role="group" aria-label="Active step unit">
+            <button data-unit="sec" aria-pressed="true">Sec</button><button data-unit="min" aria-pressed="false">Min</button>
+          </div>
+        </div>
+        <div class="stepper">
+          <button class="stp" data-dir="-1" aria-label="Decrease active time">&minus;</button>
+          <button class="val" id="workVal" aria-label="Edit active time">0:40</button>
+          <button class="stp" data-dir="1" aria-label="Increase active time">+</button>
+        </div>
+      </div>
+
+      <div class="card" data-field="rest">
+        <div class="card-h">
+          <span class="lbl">Rest</span>
+          <div class="seg unit" role="group" aria-label="Rest step unit">
+            <button data-unit="sec" aria-pressed="true">Sec</button><button data-unit="min" aria-pressed="false">Min</button>
+          </div>
+        </div>
+        <div class="stepper">
+          <button class="stp" data-dir="-1" aria-label="Decrease rest time">&minus;</button>
+          <button class="val" id="restVal" aria-label="Edit rest time">0:20</button>
+          <button class="stp" data-dir="1" aria-label="Increase rest time">+</button>
+        </div>
+      </div>
+
+      <div class="card" data-field="rounds">
+        <div class="card-h"><span class="lbl">Rounds</span></div>
+        <div class="stepper">
+          <button class="stp" data-dir="-1" aria-label="Fewer rounds">&minus;</button>
+          <button class="val" id="roundsVal" aria-label="Edit rounds">8</button>
+          <button class="stp" data-dir="1" aria-label="More rounds">+</button>
+        </div>
+      </div>
+
+      <p class="note">Tap a number to type it. Hold + or &minus; to speed up. Sound follows the iPhone ring switch. The screen flashes on every change, so silent works too.</p>
+    </section>
+
+    <div class="startbar">
+      <button class="btn primary big" id="startBtn">Start</button>
+    </div>
+  </main>
+</div>
+
+<!-- running timer -->
+<section class="live" id="live" data-phase="ready" aria-label="Running timer">
+  <div class="live-top">
+    <span class="t" id="liveTitle">Starting</span>
+    <button class="x" id="endBtn">End</button>
+  </div>
+  <div class="prog" aria-hidden="true"><i id="progAll"></i></div>
+
+  <div class="live-main">
+    <div class="clock-area">
+      <div class="phase" id="phaseLbl" aria-live="polite">Get ready</div>
+      <button class="digits-wrap" id="digitsWrap" aria-label="Pause timer"><span class="digits" id="digits">3</span></button>
+      <div class="prog seg-prog" aria-hidden="true"><i id="progSeg"></i></div>
+    </div>
+
+    <div class="side">
+      <div class="stats">
+        <div class="stat"><div class="v" id="statRound">0/8</div><div class="k">Round</div></div>
+        <div class="stat"><div class="v" id="statElapsed">0:00</div><div class="k">Elapsed</div></div>
+        <div class="stat"><div class="v" id="statLeft">0:00</div><div class="k">Left</div></div>
+      </div>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <div class="nxt" id="nextUp"></div>
+
+      <div class="controls" id="ctlRun">
+        <button class="cbtn" id="backBtn" aria-label="Back">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5.5v13L9 12z"/></svg>
+        </button>
+        <button class="cbtn main" id="pauseBtn" aria-label="Pause"></button>
+        <button class="cbtn" id="skipBtn" aria-label="Skip">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5.5v13L15 12z"/></svg>
+        </button>
+      </div>
+      <div class="controls fin" id="ctlDone" hidden>
+        <button class="cbtn txt" id="closeBtn">Close</button>
+        <button class="cbtn main" id="againBtn">Go again</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- bottom sheet -->
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+
+<div id="goalflash" aria-hidden="true"></div>
+<div id="cueflash" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
