@@ -42,5 +42,5 @@ export const BUILTIN_PRESETS = Object.freeze([
   { id: 'sprints', name: 'Sprints', work: 15, rest: 45, rounds: 10 },
   { id: 'shifts', name: 'Shifts', work: 40, rest: 120, rounds: 6 },
   { id: 'long', name: 'Long shifts', work: 90, rest: 150, rounds: 6 },
-  { id: 'norwegian', name: 'Norwegian 4x4', work: 240, rest: 120, rounds: 4 },
+  { id: 'norwegian', name: 'Norwegian 4x4', work: 240, rest: 180, rounds: 4 },
 ]);
