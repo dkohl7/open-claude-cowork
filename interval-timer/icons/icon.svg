@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="0%" r="110%">
+      <stop offset="0" stop-color="#3A1824"/>
+      <stop offset=".65" stop-color="#18191C"/>
+      <stop offset="1" stop-color="#101113"/>
+    </radialGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22"/></filter>
+    <linearGradient id="side" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B9BCC3"/><stop offset="1" stop-color="#6B6E76"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <!-- rink hairline arc, echoes the Hockey Prep hero -->
+  <circle cx="860" cy="120" r="330" fill="none" stroke="#D4536F" stroke-opacity=".14" stroke-width="6"/>
+  <!-- timer ring: track, glow, progress -->
+  <g transform="rotate(-90 512 548)" fill="none" stroke-linecap="round">
+    <circle cx="512" cy="548" r="316" stroke="#303237" stroke-width="58"/>
+    <circle cx="512" cy="548" r="316" stroke="#D4536F" stroke-width="58" stroke-dasharray="1490 1986" filter="url(#glow)" opacity=".75"/>
+    <circle cx="512" cy="548" r="316" stroke="#D4536F" stroke-width="58" stroke-dasharray="1490 1986"/>
+  </g>
+  <!-- stopwatch crown -->
+  <rect x="452" y="140" width="120" height="48" rx="14" fill="#ECEDEF"/>
+  <rect x="488" y="184" width="48" height="40" fill="#9A9DA5"/>
+  <!-- puck -->
+  <ellipse cx="512" cy="640" rx="170" ry="62" fill="#4A4D55"/>
+  <path d="M342 560 V640 a170 62 0 0 0 340 0 V560 z" fill="url(#side)"/>
+  <ellipse cx="512" cy="560" rx="170" ry="62" fill="#ECEDEF"/>
+  <ellipse cx="512" cy="560" rx="112" ry="38" fill="none" stroke="#D4536F" stroke-width="12"/>
+</svg>
